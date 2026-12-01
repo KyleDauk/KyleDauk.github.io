@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downloads | Kyle Dauk ePortfolio</title>
+  <meta name="description" content="Word documents, original and enhanced code, and the code review video for the CS 499 ePortfolio of Kyle Dauk.">
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f4f8f7; --text: #1b1f23; --muted: #57606a;
+      --accent: #00796b; --accent-dark: #005a4f; --border: #d0d7de;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+           background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent-dark); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    .skip { position: absolute; left: -999px; top: 0; background: #fff; padding: 8px 12px; }
+    .skip:focus { left: 8px; }
+    header { background: var(--accent); color: #fff; }
+    nav { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center;
+          gap: 4px 20px; padding: 14px 20px; }
+    nav .brand { font-weight: 700; font-size: 1.1rem; margin-right: auto; color: #fff; text-decoration: none; }
+    nav a { color: #e6f4f1; text-decoration: none; font-size: .95rem; }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 48px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 8px; line-height: 1.2; }
+    .lead { font-size: 1.1rem; color: var(--muted); max-width: 760px; margin: 0 0 24px; }
+    h2 { font-size: 1.35rem; margin: 36px 0 12px; border-bottom: 2px solid var(--surface); padding-bottom: 6px; }
+    .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .meta { color: var(--muted); font-size: .92rem; margin: 10px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; background: #fff; }
+    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    ol.chapters { padding-left: 0; list-style: none; columns: 2 320px; column-gap: 28px; margin: 0; }
+    ol.chapters li { margin: 0 0 6px; break-inside: avoid; }
+    .ts { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent-dark); }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 18px; background: var(--surface); }
+    summary { cursor: pointer; font-weight: 600; }
+    details h3 { margin: 22px 0 4px; font-size: 1.1rem; }
+    details h4 { margin: 14px 0 4px; font-size: .98rem; color: var(--muted); }
+    details p { margin: 0 0 10px; max-width: 820px; }
+    footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+    footer div { max-width: 1040px; margin: 0 auto; padding: 18px 20px; }
+  
+    .lead a { color: var(--accent-dark); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+    .btn { display: inline-block; border: 1px solid var(--accent); color: var(--accent-dark); border-radius: 8px;
+           padding: 8px 14px; text-decoration: none; font-weight: 600; font-size: .95rem; }
+    .btn:hover { background: var(--surface); }
+    .narrative p { max-width: 820px; }
+    .narrative h3 { font-size: 1.15rem; margin: 28px 0 8px; }
+    .caption { margin-top: 24px; }
+    .table-wrap { overflow-x: auto; margin: 8px 0 20px; }
+    table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--surface); }
+    p.ref { padding-left: 2em; text-indent: -2em; font-size: .94rem; word-break: break-word; }
+    nav a[aria-current="page"] { color: #fff; text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 8px; list-style: none; }
+    .tags li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: .88rem; }
+    .card .go { margin-top: 10px; }
+    figure { margin: 16px 0 20px; } figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    figure.tall img { max-width: min(100%, 520px); } figcaption { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.5; }
+    ul.files { padding-left: 1.2em; } ul.files li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to main content</a>
+  <header>
+    <nav aria-label="Primary">
+      <a class="brand" href="./">Kyle Dauk</a>
+      <a href="./#self-assessment">Self-Assessment</a>
+      <a href="code-review.html">Code Review</a>
+      <a href="plan.html">Plan</a>
+      <a href="enhancement-one.html">Enhancement One</a>
+      <a href="enhancement-two.html">Enhancement Two</a>
+      <a href="enhancement-three.html">Enhancement Three</a>
+      <a href="downloads.html" aria-current="page">Downloads</a>
+      <a href="https://github.com/KyleDauk/weight-tracking-android-app">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <h1>Downloads</h1>
+    <p class="lead">Every file in the final submission. Each item can also be read or browsed on this site or on GitHub without downloading it.</p>
+
+    <h2>Professional self-assessment</h2>
+    <ul class="files">
+      <li><a href="downloads/Kyle_Dauk_CS499_Professional_Self_Assessment.docx">Professional Self-Assessment</a> (docx, 13 KB). Also on the <a href="./#self-assessment">home page</a>.</li>
+    </ul>
+
+    <h2>Code review</h2>
+    <ul class="files">
+      <li><a href="https://www.youtube.com/watch?v=jCGXapk44Kg">Code review video</a> (YouTube, 32:52, captioned). Also on the <a href="code-review.html">code review page</a>.</li>
+      <li><a href="downloads/Kyle_Dauk_CS499_Milestone_One_Transcript.docx">Code review transcript</a> (docx, 24 KB). Also on the <a href="code-review.html#transcript">code review page</a>.</li>
+    </ul>
+
+    <h2>Narratives</h2>
+    <ul class="files">
+      <li><a href="downloads/Kyle_Dauk_CS499_Milestone_Two_Narrative.docx">Enhancement One narrative</a> (docx, 17 KB). Also <a href="enhancement-one.html">online</a>.</li>
+      <li><a href="downloads/Kyle_Dauk_CS499_Milestone_Three_Narrative.docx">Enhancement Two narrative</a> (docx, 18 KB). Also <a href="enhancement-two.html">online</a>.</li>
+      <li><a href="downloads/Kyle_Dauk_CS499_Milestone_Four_Narrative.docx">Enhancement Three narrative</a> (docx, 19 KB). Also <a href="enhancement-three.html">online</a>.</li>
+    </ul>
+
+    <h2>Code</h2>
+    <p>The artifact is one Android application in four versions. Unzip any file and open the folder in Android Studio.</p>
+    <ul class="files">
+      <li><a href="downloads/Kyle_Dauk_CS499_Original_Artifact_v1.0.zip">Original artifact, version 1.0</a> (zip, 151 KB). CS 360 final project, unchanged. <a href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v1.0">Browse v1.0</a>.</li>
+      <li><a href="downloads/Kyle_Dauk_CS499_Enhancement_One_v2.0.zip">Enhancement One, version 2.0</a> (zip, 219 KB). Software design and engineering. <a href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v2.0">Browse v2.0</a>.</li>
+      <li><a href="downloads/Kyle_Dauk_CS499_Enhancement_Two_v3.0.zip">Enhancement Two, version 3.0</a> (zip, 252 KB). Algorithms and data structures. <a href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v3.0">Browse v3.0</a>.</li>
+      <li><a href="downloads/Kyle_Dauk_CS499_Enhancement_Three_v4.0.zip">Enhancement Three, version 4.0</a> (zip, 324 KB). Databases. <a href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v4.0">Browse v4.0</a>.</li>
+    </ul>
+
+    <p style="margin-top:28px"><a href="./">&larr; Back to the ePortfolio home page</a></p>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Kyle Dauk &middot; CS 499 Computer Science Capstone, Southern New Hampshire University</div>
+  </footer>
+</body>
+</html>

@@ -14,7 +14,7 @@
     body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
            background: var(--bg); color: var(--text); line-height: 1.6; }
     a { color: var(--accent-dark); }
-    a:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
     .skip { position: absolute; left: -999px; top: 0; background: #fff; padding: 8px 12px; }
     .skip:focus { left: 8px; }
     header { background: var(--accent); color: #fff; }
@@ -23,22 +23,49 @@
     nav .brand { font-weight: 700; font-size: 1.1rem; margin-right: auto; color: #fff; text-decoration: none; }
     nav a { color: #e6f4f1; text-decoration: none; font-size: .95rem; }
     nav a:hover { color: #fff; text-decoration: underline; }
-    .hero { max-width: 1040px; margin: 0 auto; padding: 56px 20px 40px; }
-    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 8px; line-height: 1.2; }
-    .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 720px; margin: 0 0 20px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-    .tags li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
-               padding: 4px 12px; font-size: .88rem; }
-    main { max-width: 1040px; margin: 0 auto; padding: 0 20px 48px; }
-    h2 { font-size: 1.45rem; margin: 40px 0 12px; border-bottom: 2px solid var(--surface); padding-bottom: 6px; }
+    main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 48px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 8px; line-height: 1.2; }
+    .lead { font-size: 1.1rem; color: var(--muted); max-width: 760px; margin: 0 0 24px; }
+    h2 { font-size: 1.35rem; margin: 36px 0 12px; border-bottom: 2px solid var(--surface); padding-bottom: 6px; }
+    .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .meta { color: var(--muted); font-size: .92rem; margin: 10px 0 0; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card { border: 1px solid var(--border); border-radius: 10px; padding: 18px; background: #fff; }
-    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .card p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
-    .status { display: inline-block; font-size: .78rem; font-weight: 600; color: var(--accent-dark);
-              background: var(--surface); border-radius: 4px; padding: 2px 8px; }
+    .card { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; background: #fff; }
+    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    ol.chapters { padding-left: 0; list-style: none; columns: 2 320px; column-gap: 28px; margin: 0; }
+    ol.chapters li { margin: 0 0 6px; break-inside: avoid; }
+    .ts { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent-dark); }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 18px; background: var(--surface); }
+    summary { cursor: pointer; font-weight: 600; }
+    details h3 { margin: 22px 0 4px; font-size: 1.1rem; }
+    details h4 { margin: 14px 0 4px; font-size: .98rem; color: var(--muted); }
+    details p { margin: 0 0 10px; max-width: 820px; }
     footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
     footer div { max-width: 1040px; margin: 0 auto; padding: 18px 20px; }
+  
+    .lead a { color: var(--accent-dark); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+    .btn { display: inline-block; border: 1px solid var(--accent); color: var(--accent-dark); border-radius: 8px;
+           padding: 8px 14px; text-decoration: none; font-weight: 600; font-size: .95rem; }
+    .btn:hover { background: var(--surface); }
+    .narrative p { max-width: 820px; }
+    .narrative h3 { font-size: 1.15rem; margin: 28px 0 8px; }
+    .caption { margin-top: 24px; }
+    .table-wrap { overflow-x: auto; margin: 8px 0 20px; }
+    table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--surface); }
+    p.ref { padding-left: 2em; text-indent: -2em; font-size: .94rem; word-break: break-word; }
+    nav a[aria-current="page"] { color: #fff; text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 8px; list-style: none; }
+    .tags li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: .88rem; }
+    .card .go { margin-top: 10px; }
+    figure { margin: 16px 0 20px; } figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    figure.tall img { max-width: min(100%, 520px); } figcaption { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.5; }
+    ul.files { padding-left: 1.2em; } ul.files li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -46,50 +73,105 @@
   <header>
     <nav aria-label="Primary">
       <a class="brand" href="./">Kyle Dauk</a>
-      <a href="#self-assessment">Self-Assessment</a>
-      <a href="#code-review">Code Review</a>
-      <a href="#enhancements">Enhancements</a>
-      <a href="https://github.com/KyleDauk">GitHub</a>
+      <a href="./#self-assessment">Self-Assessment</a>
+      <a href="code-review.html">Code Review</a>
+      <a href="plan.html">Plan</a>
+      <a href="enhancement-one.html">Enhancement One</a>
+      <a href="enhancement-two.html">Enhancement Two</a>
+      <a href="enhancement-three.html">Enhancement Three</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="https://github.com/KyleDauk/weight-tracking-android-app">GitHub</a>
     </nav>
   </header>
 
-  <section class="hero" aria-labelledby="title">
-    <h1 id="title">Computer Science ePortfolio</h1>
-    <p class="lead">Capstone portfolio for the Bachelor of Science in Computer Science at Southern New Hampshire University (CS 499). It presents original and enhanced versions of an Android weight-tracking application across software design and engineering, algorithms and data structures, and databases.</p>
-    <ul class="tags" aria-label="Focus areas">
-      <li>Android / Java</li><li>Full-stack development</li><li>Secure coding</li>
-      <li>SQL and Room</li><li>Algorithms and data structures</li>
-    </ul>
-  </section>
-
   <main id="content">
-    <h2 id="self-assessment">Professional Self-Assessment</h2>
-    <p>An introduction to my skills in collaboration, stakeholder communication, data structures and algorithms, software engineering, databases, and security. <span class="status">Coming in Module Seven</span></p>
+    <h1>Computer Science ePortfolio</h1>
+    <p class="lead">Kyle Dauk &middot; Bachelor of Science in Computer Science, Southern New Hampshire University. One Android application, reviewed and then enhanced in software design and engineering, algorithms and data structures, and databases.</p>
+    <ul class="tags" aria-label="Focus areas">
+      <li>Engineering management path</li><li>Android / Java</li><li>Secure coding</li><li>Algorithms and data structures</li><li>SQL and Room</li>
+    </ul>
+    <div class="links" style="margin-top:16px">
+      <a class="btn" href="#self-assessment">Self-assessment</a>
+      <a class="btn" href="#code-review">Code review</a>
+      <a class="btn" href="#enhancements">Enhancements</a>
+      <a class="btn" href="downloads.html">Downloads</a>
+    </div>
 
-    <h2 id="code-review">Code Review</h2>
-    <p>A recorded walkthrough of the original CS 360 application: existing functionality, code analysis, and planned enhancements across all three categories. <a href="code-review.html">Watch the code review and read the transcript</a>. <span class="status">Published</span></p>
+    <h2 id="self-assessment">Professional Self-Assessment</h2>
+    <div class="narrative">
+      <h3>Introduction</h3>
+      <p>I am completing a Bachelor of Science in Computer Science at Southern New Hampshire University, which I began in fall 2023. I came to it from aerospace. Since 2012 I have worked mainly as an instrumentation and electronics specialist in space launch, rocket propulsion test, and flight test, with three years maintaining radar and communications systems as a federal employee, and I now support a propulsion engineering team. That background is what I bring to computer science: long practice with systems that must work the first time, procedures other people depend on, and changes that are reviewed before they are made.</p>
+      <p>The program changed my goal as well as my skills. My Module One plan described remote mobile and full-stack development. Over the capstone I found that the work I value most is deciding what should be built, weighing the trade-offs, and recording the decision so that other people can act on it. My goal is now engineering management: to begin as a software engineer, become a technical lead, and in the long term direct an engineering organization. The values behind that goal are accuracy, accountability, and respect for the people who depend on the result. Building this ePortfolio made them practical, because every claim in it had to be supported by a test, a measurement, or a document that someone else can check.</p>
+      <h3>Collaborating in a Team Environment</h3>
+      <p>I learned teamwork in jobs where a missed handoff matters. At a space launch site I was selected for the crew that makes the final instrumentation checks before launch, and I led overnight operations. In a later flight test role I marked up engineering drawings and moved the changes through peer review, which is code review by another name. The closest match to the work I want to do was managing a hardware-in-the-loop laboratory and teaching in an accredited master’s program. I allocated lab time, test assets, and technical personnel across competing program priorities, and I owned configuration management and the validation of each change before release. CS 250 gave those habits a software vocabulary: user stories with acceptance criteria, backlog grooming, stand-ups, and retrospectives. In this capstone I applied them with tools that let people work together without being in the same room: a recorded code review, a pull request that records alternatives and evidence, a review checklist for contributors, and continuous integration that tests every push.</p>
+      <h3>Communicating with Stakeholders</h3>
+      <p>In CS 340 I built a dashboard for Grazioso Salvare, a search-and-rescue client that needed to find suitable dogs in a dataset of 10,000 animal outcomes. The client did not ask for a database; it asked for an answer. Translating that need into MongoDB queries behind a simple interface was a communication problem before it was a technical one. In CS 405 I recorded a narrated briefing of a full security policy, explaining its risk ratings, the cost and benefit of acting, and the recommendations that follow. CS 319 added the discipline of designing around the user. My work required the same range. I taught satellite operations in low Earth orbit to graduate students, who were military officers, and trained them in testing through six labs on small training satellites. They documented each test in a written report, so I built a rubric that told them what a sound report required, and I graded their work against it. In other roles I wrote procedures and test instructions that technicians and customers followed, and I reviewed contractors’ deliverables against scope and quality requirements before acceptance.</p>
+      <h3>Data Structures and Algorithms</h3>
+      <p>In CS 300 I compared a vector, a hash table, and a binary search tree for a course-advising program, wrote the analysis in pseudocode first, and chose the tree because the program needed both fast lookup and sorted output. MAT 230, MAT 243, and MAT 350 supplied the mathematics behind that kind of analysis. The habit I took from this work is to choose a structure by how the data will be used, state its cost, and then measure whether the choice was right, including when the measurement is less impressive than the theory.</p>
+      <h3>Software Engineering and Databases</h3>
+      <p>CS 320 made testing part of design: each requirement traced to unit tests that covered valid input, invalid input, and boundaries. CS 465 put those ideas into a full-stack travel application with an Express and MongoDB API that serves both a public site and an Angular administration client. DAD 220 gave me relational SQL, and CS 340 gave me a reusable Python data-access module that kept the interface unaware of the database. Outside the program, I am independently developing an iPad application, where I set the priorities, manage the scope, and make the design decisions.</p>
+      <h3>Security</h3>
+      <p>CS 305 and CS 405 moved security from the end of a project to the beginning. For CS 405 I wrote a policy of ten principles mapped to ten coding standards and demonstrated five of the standards with unit tests for violations such as integer wrap, buffer bounds, and SQL injection. In CS 465 I implemented PBKDF2 password hashing and token authentication. The lesson I rely on most came from this capstone, when a final review found that an expired session could be refreshed by one more tap even though every test passed: a control is only as strong as the places where it is checked.</p>
+      <h3>How the Artifacts Fit Together</h3>
+      <p>The portfolio follows one application, the Weight Tracking Android app I wrote for CS 360, through a code review and three enhancements. Using one artifact shows how decisions depend on each other. The code review found the problems and the plan set out the fixes in pseudocode and diagrams before any code changed. Enhancement One (software design and engineering) rebuilt the app on MVVM with a repository layer, PBKDF2 authentication, session control, and 87 tests. That architecture allowed Enhancement Two (algorithms and data structures) to add a red-black tree index, a linear-time moving average, and a goal projection, with each complexity claim measured and the suite at 121 tests. The same repository interface allowed Enhancement Three (databases) to replace the storage layer with Room, migrate existing data, encrypt it, and report on it without changing any existing screen. The finished version has 163 automated tests that run on every push and 6 that run on a device, and all 169 pass.</p>
+      <h3>How the Portfolio Meets the Course Outcomes</h3>
+      <p><strong>Outcome 1, collaborative environments.</strong> The code review is addressed to peers and a manager and ties each finding to a planned decision. The contributor guide, in-code comments that explain why, continuous integration, and the Enhancement Three pull request give a team the means to review a change and decide on it. My laboratory management and peer review experience, described above, is the same skill in practice.</p>
+      <p><strong>Outcome 2, professional communication.</strong> The captioned video, the narratives, the diagrams, and this site present the same work to different audiences: a technical reviewer can follow the line of code, and a hiring manager can follow the decision.</p>
+      <p><strong>Outcome 3, algorithmic solutions and trade-offs.</strong> Enhancement Two chooses a red-black tree and a hash index against documented alternatives, states the time and space cost of each operation, and tests those claims at 100,000 entries. Enhancement Three applies the same method to an index, using query plans.</p>
+      <p><strong>Outcome 4, well-founded techniques and tools.</strong> MVVM, the repository pattern, Room, versioned migrations, automated tests at three levels, and continuous integration were delivered on the module schedule set in the plan.</p>
+      <p><strong>Outcome 5, a security mindset.</strong> Flaws were identified before code changed and closed by tested controls: salted password hashing with lockout, session expiry checked at every touch, validation in the app and again in the database, encryption at rest with a key the app cannot export, and the removal of the permissions and stored data that the app did not need.</p>
+      <p>The technical work follows: the code review, the plan, and then the three enhancements, each with its original and enhanced code and its narrative.</p>
+      <p><a href="downloads/Kyle_Dauk_CS499_Professional_Self_Assessment.docx">Download the self-assessment (.docx)</a></p>
+    </div>
+
+    <h2 id="outcomes">Evidence for Each Course Outcome</h2>
+    <div class="table-wrap"><table>
+<thead>
+<tr><th scope="col">Outcome</th><th scope="col">Where to see it</th></tr>
+</thead>
+<tbody>
+<tr><td>1. Collaborative environments</td><td><a href="code-review.html">Code review for peers and a manager</a>; <a href="https://github.com/KyleDauk/weight-tracking-android-app/pull/1">pull request with decisions and evidence</a>; <a href="https://github.com/KyleDauk/weight-tracking-android-app/blob/main/CONTRIBUTING.md">contributor guide and review checklist</a></td></tr><tr><td>2. Professional communication</td><td><a href="code-review.html">Captioned video and transcript</a>; three narratives; <a href="plan.html">diagrams and plan</a>; this site</td></tr><tr><td>3. Algorithmic solutions and trade-offs</td><td><a href="plan.html">Pseudocode</a>; <a href="enhancement-two.html">complexity table and benchmarks</a>; <a href="enhancement-three.html">query plans</a></td></tr><tr><td>4. Well-founded techniques and tools</td><td><a href="enhancement-one.html">MVVM and repository layer</a>; <a href="enhancement-three.html">Room and migrations</a>; <a href="https://github.com/KyleDauk/weight-tracking-android-app/actions">continuous integration</a>; <a href="plan.html">schedule</a></td></tr><tr><td>5. Security mindset</td><td><a href="enhancement-one.html">PBKDF2, lockout, and sessions</a>; <a href="enhancement-three.html">encryption, validation, and fail-closed design</a>; <a href="code-review.html">vulnerabilities found first</a></td></tr>
+</tbody>
+</table></div>
+
+    <h2 id="code-review">Code Review and Plan</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Code review</h3>
+        <p>A recorded walkthrough of the original CS 360 application: existing functionality, code analysis, and planned enhancements in all three categories.</p>
+        <p class="go"><a href="code-review.html">Watch the code review and read the transcript</a></p>
+      </article>
+      <article class="card">
+        <h3>Plan</h3>
+        <p>The schedule, diagrams, and pseudocode prepared before any code changed, and what changed during implementation.</p>
+        <p class="go"><a href="plan.html">Read the plan</a></p>
+      </article>
+      <article class="card">
+        <h3>Original artifact</h3>
+        <p>The Weight Tracking app as submitted in CS 360, about 2,340 lines of Java in 15 classes.</p>
+        <p class="go"><a href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v1.0">Browse version 1.0</a></p>
+      </article>
+    </div>
 
     <h2 id="enhancements">Artifact Enhancements</h2>
     <div class="grid">
       <article class="card">
         <h3>Enhancement One: Software Design and Engineering</h3>
-        <p>Re-architecting the app to MVVM with a Repository layer, salted PBKDF2 authentication, and automated tests.</p>
-        <p><a href="enhancement-one.html">Read the narrative and view the code</a></p>
-        <span class="status">Published</span>
+        <p>MVVM with a repository layer, salted PBKDF2 authentication, session control, centralized validation, and 87 tests.</p>
+        <p class="go"><a href="enhancement-one.html">Read the narrative and view the code</a></p>
       </article>
       <article class="card">
         <h3>Enhancement Two: Algorithms and Data Structures</h3>
-        <p>A trend analytics engine using a balanced search tree, sliding-window averages, and regression-based goal projection.</p>
-        <p><a href="enhancement-two.html">Read the narrative and view the code</a></p>
-        <span class="status">Published</span>
+        <p>A red-black tree index, sliding-window averages, regression-based goal projection, and benchmarks; 121 tests.</p>
+        <p class="go"><a href="enhancement-two.html">Read the narrative and view the code</a></p>
       </article>
       <article class="card">
         <h3>Enhancement Three: Databases</h3>
-        <p>Migrating SQLite to Room with versioned migrations, indexing, encryption at rest, and SQL reporting.</p>
-        <span class="status">Planned</span>
+        <p>Room with transactional migrations, a verified index, SQL reports, encryption at rest, and user data control; 163 JVM and 6 on-device tests.</p>
+        <p class="go"><a href="enhancement-three.html">Read the narrative and view the code</a></p>
       </article>
     </div>
-    <p><a href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v1.0">View the original CS 360 artifact (v1.0)</a> &middot; <a href="https://github.com/KyleDauk/weight-tracking-android-app">View the full repository with every version</a></p>
+
   </main>
 
   <footer>

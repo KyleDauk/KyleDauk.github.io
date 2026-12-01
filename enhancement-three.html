@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enhancement Three: Databases | Kyle Dauk ePortfolio</title>
+  <meta name="description" content="Enhancement Three of the CS 360 Weight Tracking Android app: Room, transactional migrations, an index verified with query plans, SQL reports, SQLCipher encryption, and user data control.">
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f4f8f7; --text: #1b1f23; --muted: #57606a;
+      --accent: #00796b; --accent-dark: #005a4f; --border: #d0d7de;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+           background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent-dark); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    .skip { position: absolute; left: -999px; top: 0; background: #fff; padding: 8px 12px; }
+    .skip:focus { left: 8px; }
+    header { background: var(--accent); color: #fff; }
+    nav { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center;
+          gap: 4px 20px; padding: 14px 20px; }
+    nav .brand { font-weight: 700; font-size: 1.1rem; margin-right: auto; color: #fff; text-decoration: none; }
+    nav a { color: #e6f4f1; text-decoration: none; font-size: .95rem; }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 48px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 8px; line-height: 1.2; }
+    .lead { font-size: 1.1rem; color: var(--muted); max-width: 760px; margin: 0 0 24px; }
+    h2 { font-size: 1.35rem; margin: 36px 0 12px; border-bottom: 2px solid var(--surface); padding-bottom: 6px; }
+    .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .meta { color: var(--muted); font-size: .92rem; margin: 10px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; background: #fff; }
+    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    ol.chapters { padding-left: 0; list-style: none; columns: 2 320px; column-gap: 28px; margin: 0; }
+    ol.chapters li { margin: 0 0 6px; break-inside: avoid; }
+    .ts { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent-dark); }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 18px; background: var(--surface); }
+    summary { cursor: pointer; font-weight: 600; }
+    details h3 { margin: 22px 0 4px; font-size: 1.1rem; }
+    details h4 { margin: 14px 0 4px; font-size: .98rem; color: var(--muted); }
+    details p { margin: 0 0 10px; max-width: 820px; }
+    footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+    footer div { max-width: 1040px; margin: 0 auto; padding: 18px 20px; }
+  
+    .lead a { color: var(--accent-dark); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+    .btn { display: inline-block; border: 1px solid var(--accent); color: var(--accent-dark); border-radius: 8px;
+           padding: 8px 14px; text-decoration: none; font-weight: 600; font-size: .95rem; }
+    .btn:hover { background: var(--surface); }
+    .narrative p { max-width: 820px; }
+    .narrative h3 { font-size: 1.15rem; margin: 28px 0 8px; }
+    .caption { margin-top: 24px; }
+    .table-wrap { overflow-x: auto; margin: 8px 0 20px; }
+    table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--surface); }
+    p.ref { padding-left: 2em; text-indent: -2em; font-size: .94rem; word-break: break-word; }
+    nav a[aria-current="page"] { color: #fff; text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 8px; list-style: none; }
+    .tags li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: .88rem; }
+    .card .go { margin-top: 10px; }
+    figure { margin: 16px 0 20px; } figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    figure.tall img { max-width: min(100%, 520px); } figcaption { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.5; }
+    ul.files { padding-left: 1.2em; } ul.files li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to main content</a>
+  <header>
+    <nav aria-label="Primary">
+      <a class="brand" href="./">Kyle Dauk</a>
+      <a href="./#self-assessment">Self-Assessment</a>
+      <a href="code-review.html">Code Review</a>
+      <a href="plan.html">Plan</a>
+      <a href="enhancement-one.html">Enhancement One</a>
+      <a href="enhancement-two.html">Enhancement Two</a>
+      <a href="enhancement-three.html" aria-current="page">Enhancement Three</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="https://github.com/KyleDauk/weight-tracking-android-app">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <h1>Enhancement Three: Databases</h1>
+    <p class="lead">Version 4.0 of the Weight Tracking Android app I built in CS 360: Mobile Architecture and Programming. It replaces hand-written SQLite with Room, migrates existing data in transactions, enforces its own rules, encrypts the file at rest, and gives users control of their data. All 163 JVM tests and 6 on-device tests pass.</p>
+
+    <div class="links">
+      <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v4.0">Browse the enhanced code (v4.0)</a>
+      <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/compare/v3.0...v4.0">Compare with Enhancement Two (v3.0 to v4.0)</a>
+      <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/pull/1">Read the pull request</a>
+      <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v1.0">Original CS 360 code (v1.0)</a>
+      <a class="btn" href="downloads/Kyle_Dauk_CS499_Enhancement_Three_v4.0.zip">Download the enhanced code (.zip)</a>
+      <a class="btn" href="downloads/Kyle_Dauk_CS499_Milestone_Four_Narrative.docx">Download the narrative (.docx)</a>
+    </div>
+
+    <h2>At a glance</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Integrity</h3>
+        <p>Room checks every query at compile time. Foreign keys, a unique index, and triggers make the schema reject any value the app would never accept.</p>
+      </article>
+      <article class="card">
+        <h3>Migration</h3>
+        <p>Two transactional migrations carry older databases forward. Rows that break a new rule are quarantined with a reason, never dropped.</p>
+      </article>
+      <article class="card">
+        <h3>Security</h3>
+        <p>SQLCipher encryption with a passphrase wrapped by an Android Keystore key, validated CSV import, and password-confirmed account deletion.</p>
+      </article>
+    </div>
+
+    <h2 id="narrative">Narrative</h2>
+    <div class="narrative">
+<h3>Artifact Description</h3>
+<p>The artifact is Weight Tracking, the Android application written in Java that I built as the final project for CS 360: Mobile Architecture and Programming during the 2026 C-4 term (June to August 2026). Users create an account, log their body weight by date, set a goal weight, and record waist, hip, and height measurements. Everything is stored on the phone in a SQLite database with five tables: users, weights, goals, measurements, and profile. Enhancement One (version 2.0) rebuilt the app on a Model-View-ViewModel architecture with a repository layer and hardened its security, and Enhancement Two (version 3.0) added a trend analytics engine. Enhancement Three, described here, rebuilds the database layer itself as version 4.0.</p>
+<p>The enhancement replaces the hand-written SQLiteOpenHelper with the Android Room persistence library, redesigns the schema as version 3, migrates existing data without loss, adds an index, SQL reports, encryption at rest, CSV export and import, and account deletion. A new data.db package holds six entities, seven data access objects (DAOs), the migrations, and the encryption code, about 1,500 lines of documented Java. Across 68 files, the change adds about 5,800 lines and removes about 940. The project now has 163 automated tests that run on the JVM, 42 of them new, plus 6 tests that run on an Android device. All 169 pass, the device tests on an Android 17 emulator, and Android Lint reports zero errors. The <a href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v1.0">v1.0 tag</a> of the repository holds the untouched CS 360 project, the <a href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v4.0">v4.0 tag</a> holds this enhancement, and both can be downloaded as zip files.</p>
+<h3>Justification for Inclusion</h3>
+<p>I selected this artifact for the databases category because my Milestone One code review found that its database was the part most likely to hurt a real user. The upgrade routine dropped every table, so the first schema change in an update would have erased every user's history. The tables declared foreign keys, but SQLite ignores them unless they are switched on, and the code never did. There were no indexes, so every per-user query read the entire table. The database accepted a negative weight or a million pounds. Dates were stored as display text such as "Nov 5, 2026," which SQL sorts alphabetically, so the database could not order, filter, or group by date. One method made two writes without a transaction, a malformed value could leave a cursor open, and the file held health data and birth dates without encryption. Users also had no way to take their data with them or delete it.</p>
+<p>Enhancements One and Two worked around some of these problems in Java, for example by sorting dates in an in-memory tree, but the stored data stayed fragile. Fixing it required database skills rather than application code: designing a schema that enforces its own rules, migrating data that already exists, choosing and verifying an index, writing aggregate SQL, and managing an encryption key. These are also the decisions I expect to review as a software engineer moving toward technical leadership, because a mistake in application code can be fixed in the next release, while a mistake in a migration can destroy data that no release can bring back.</p>
+<p><strong><em>Components That Showcase Database Skills</em></strong></p>
+<p><strong>A persistence layer checked at compile time.</strong> Each table is now a Room entity, and every query is a method on a DAO. Room's annotation processor checks each query against the schema when the app is built, so a misspelled table or column fails the build instead of crashing on a user's phone. Every statement binds its values as parameters, so no SQL is ever assembled from user input. Because Enhancement One put all storage behind the TrackerRepository interface, the new RoomTrackerRepository replaced the old SQLite class without changes to any existing screen, and the login rules in AuthService did not change either, because they depend only on the UserStore interface. Writes that take more than one statement (saving a goal or profile, an import, and an account deletion) now run in a single transaction, so they either complete or leave no trace.</p>
+<p><strong>A schema that enforces its own rules.</strong> Dates are stored as ISO-8601 text ("2026-11-05") through a Room type converter. That text sorts in the same order as the dates it represents, so ORDER BY, ranges, and GROUP BY on dates are now correct in SQL. Foreign keys are enforced with ON DELETE CASCADE, so deleting a user removes every row that belongs to that user. A unique index on (user_id, entry_date) allows one weight per user per day. Room cannot declare CHECK constraints, so triggers reject any weight or goal outside 50 to 1,000 pounds and any date that is not in yyyy-MM-dd form. The app still validates input first and shows a friendly message, so the database rules are the last line of defense: no code path, including an import or a future bug, can store a value the app would never accept.</p>
+<p><strong>Non-destructive, transactional migrations.</strong> Two Room migrations take any older database to version 3: version 1 (the CS 360 release) to 2, and version 2 (Enhancements One and Two) to 3. SQLite cannot add a foreign key to an existing table, and Android 8.0 cannot drop a column, so the second migration rebuilds each table: it creates the new table, copies and converts every row, drops the old table, and renames the new one. Rows that break a new rule are not dropped. They are copied into a migration_quarantine table with the reason: a date that cannot be read, a weight out of range (version 1.0 accepted 0.1 pounds), a second entry on the same day (the later entry, normally the user's correction, is kept), or a row whose user no longer exists. The last step runs PRAGMA foreign_key_check, and any violation throws, which rolls the whole migration back. There is deliberately no destructive fallback anywhere, so a missing migration stops the app with an error rather than wiping data. When Room opens an upgraded file, it compares every table with the entity classes and refuses to open it if they differ, and the schema Room exported for version 3 matched the migration's SQL table for table (Android Developers, n.d.-a).</p>
+<p><strong>An index verified with query plans.</strong> The composite index on (user_id, entry_date) serves the foreign key, every per-user query, and date ordering at once. To prove it is used, a test builds the same 20,000 rows (20 users with 1,000 days each) in a version 2 database and a version 3 database and records SQLite's EXPLAIN QUERY PLAN output and the median time of 200 runs. Table 2 shows the results.</p>
+<p><strong>SQL reports.</strong> A new Progress Report screen shows weekly and monthly averages, lows, highs, and entry counts. SQLite computes them with GROUP BY, using its own date functions to move each date to the Monday of its week or to its month, so only one summary row per period leaves the database instead of every weigh-in. The change from one period to the next is computed in Java, because the LAG() window function arrived in SQLite 3.25, and phones on the app's minimum version, Android 8.0 (API 26), ship SQLite 3.18 (Android Developers, n.d.-c; SQLite, n.d.-b).</p>
+<p><strong>Encryption at rest with a managed key.</strong> The database file is encrypted with SQLCipher for Android, connected to Room through its SupportOpenHelperFactory (Zetetic, n.d.). The passphrase is 32 random bytes from SecureRandom, and it is never written down in plain form: it is stored only after AES-256-GCM encryption with a key held by the Android Keystore, whose key material cannot be exported from the device (Android Developers, n.d.-b). The database file, the stored passphrase, and the source code are therefore each useless on their own. On first launch after the update, an existing unencrypted database is copied into a new encrypted file with sqlcipher_export(), the new file is renamed into place, and only then is the plain file deleted. If the phone shuts down part way through, the next launch starts again from the untouched original. If the key cannot be read, the app fails closed and never falls back to an unencrypted database.</p>
+<p><strong>User control of their own data.</strong> A new Your Data screen exports the weight history as a CSV file and imports one through the system file picker, so the app needs no storage permission and leaves no copy in its own folders. An imported file is treated as untrusted input. Its size and row count are limited before any line is parsed; dates must match yyyy-MM-dd exactly and be real calendar days that are not in the future; weights must match an allow-list pattern for plain decimal numbers, which rejects "NaN," "Infinity," exponents, and signs that Java's Double.parseDouble would accept; and a day already logged is reported, never overwritten. Each rejected line is listed with its line number and reason, and the accepted rows are inserted in one transaction. Deleting an account asks for the password again under the same lockout rules as the login screen, so a phone left unlocked is not enough to erase someone's history, and the cascade then removes every row, including any quarantined ones.</p>
+<p class="caption"><strong>Table 1.</strong> <em>Code review findings, the version 4.0 enhancement for each, and the tests that verify it</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th scope="col">Code review finding (version 1.0)</th><th scope="col">Enhancement (version 4.0)</th><th scope="col">Verified by</th></tr>
+</thead>
+<tbody>
+<tr><td>Upgrade dropped every table</td><td>Transactional Room migrations from versions 1 and 2; quarantine; foreign key check; no destructive fallback</td><td>DatabaseMigrationTest, including a forced failure that rolls back</td></tr>
+<tr><td>Foreign keys declared but never enforced</td><td>Enforced, with ON DELETE CASCADE</td><td>SchemaRulesTest</td></tr>
+<tr><td>No index; every lookup read the whole table</td><td>Unique index on (user_id, entry_date)</td><td>QueryPlanTest</td></tr>
+<tr><td>Accepted negative and million-pound weights</td><td>Triggers: 50 to 1,000 lb and ISO dates, on new and upgraded databases</td><td>SchemaRulesTest</td></tr>
+<tr><td>Dates stored as display text</td><td>ISO-8601 dates through a Room type converter</td><td>DatabaseMigrationTest, ReportQueryTest</td></tr>
+<tr><td>Two writes without a transaction</td><td>Goal, profile, import, and deletion each in one transaction</td><td>DataPortabilityTest</td></tr>
+<tr><td>Cursor left open after a bad value</td><td>Room-generated DAOs; migration cursors closed with try-with-resources</td><td>Code review of the migration</td></tr>
+<tr><td>Health data stored unencrypted</td><td>SQLCipher with a Keystore-wrapped passphrase; existing file converted</td><td>EncryptedDatabaseTest (on device)</td></tr>
+<tr><td>No export, import, or account deletion</td><td>Validated CSV export and import; password-confirmed cascading deletion</td><td>WeightCsvTest, DataPortabilityTest, AppFlowTest</td></tr>
+<tr><td>No reports</td><td>Weekly and monthly GROUP BY reports on a new screen</td><td>ReportQueryTest, AppFlowTest</td></tr>
+</tbody>
+</table></div>
+<p class="caption"><strong>Table 2.</strong> <em>Query plan and median time for one user's weights (20,000 rows, 200 runs)</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th scope="col">Measure</th><th scope="col">Version 2 (no index)</th><th scope="col">Version 4 (idx_weights_user_date)</th></tr>
+</thead>
+<tbody>
+<tr><td>SQLite plan</td><td>SCAN TABLE weights</td><td>SEARCH TABLE weights USING INDEX idx_weights_user_date (user_id=?)</td></tr>
+<tr><td>Rows read</td><td>All 20,000</td><td>Only the user's 1,000, already in date order</td></tr>
+<tr><td>Sort for ORDER BY</td><td>Done afterward in Java</td><td>None needed</td></tr>
+<tr><td>Median time</td><td>987 µs</td><td>692 µs</td></tr>
+</tbody>
+</table></div>
+<p>A SCAN in the plan means SQLite reads every row of the table, while a SEARCH reads only the rows an index points to (SQLite, n.d.-a). The new query does more work, because it also returns the rows sorted, yet it runs in about 30 percent less time. The gain is modest at this size because reading the user's own 1,000 rows dominates the cost, and it grows with the table, because the scan has to read every other user's rows too. The monthly report query uses the same index.</p>
+<p>Table 2 is from the run submitted with the milestone. A rerun on December 1, 2026 showed the same two query plans with different times, 1,045 µs against 890 µs, about 15 percent less. The change of plan is stable and the size of the gain is not, so the plan is the evidence to rely on and the percentage should be read as a modest gain at this table size.</p>
+<h3>Course Outcomes</h3>
+<p>In Module One, I planned for this enhancement to demonstrate Outcome 4, using well-founded techniques and tools, as its primary outcome, supported by Outcomes 5, 3, and 1. Outcome 4 was met. Room, compile-time query checking, versioned migrations, transactions, an index proven with query plans, and migration tests against real files from earlier releases are the standard techniques for keeping user data safe across app updates, and the continuous integration workflow runs all 163 JVM tests on every push. Outcome 5 was met. The data is encrypted at rest with a key the app cannot export, the schema rejects invalid values on its own, every query binds its parameters, imported files are validated as untrusted input, account deletion requires the password and removes every row, and the app fails closed if its key is missing.</p>
+<p>Outcome 3 was met through trade-offs that were measured rather than assumed. The index speeds up every read at the cost of a little space and slower writes, which suits an app that writes once a day and reads on every screen. Triggers replaced CHECK constraints because Room cannot generate them, and a test confirms that new and upgraded databases end with the same triggers and indexes. Quarantining invalid rows was chosen over dropping them, which would destroy health data silently, and over refusing to upgrade, which would lock the user out on every launch. Encryption has a measured size cost: the debug app grew from 5.9 MB to 27.8 MB, almost all of it SQLCipher's native library built for four processor types. A store release delivered as an Android App Bundle sends each phone only the one it needs, about 6 MB. Outcome 1 was partially met in this enhancement. The CSV export lets users share their history with a coach or clinician, and the README and the exported schema file give future developers the record they need to make decisions about the data; the rest of Outcome 1, along with Outcome 2, will be completed in the ePortfolio and the professional self-assessment.</p>
+<p>I have five updates to my plan. First, the range and date rules are triggers rather than CHECK constraints, for the reason above. Second, the migration_quarantine table was not in the plan. I added it when I found that version 1.0 data could break the new rules. Third, the plan named Room's MigrationTestHelper, which needs an exported schema for the starting version. Versions 1 and 2 were created before Room existed in this app, so the tests instead build real version 1 and version 2 files from the original SQL, migrate them, and let Room's own schema check confirm the result. The version 3 schema is now exported, so future migrations can use the helper. Fourth, export uses the system file picker instead of the share sheet in the plan, so no unencrypted copy is left in the app's folders. Fifth, I did not build the optional cloud backup with Node, Express, and MongoDB. Sending health data to a server would reverse the decision in Enhancement One to disable backups, and doing it safely needs server-side authentication and end-to-end encryption that deserve their own project. With this milestone, all three planned enhancements are implemented.</p>
+<h3>Reflection on the Enhancement Process</h3>
+<p>The most important lesson was that a database is a contract that outlives the code. An update can replace every class in the app, but it cannot replace the file already on a user's phone, so a migration has to handle every row an older version ever allowed, not only the rows the current version would create. Version 1.0 accepted a weight of 0.1 pounds, so a stricter schema immediately raised the question of what to do with data that already broke it. Writing the quarantine table made that decision explicit and testable instead of leaving it to an exception on a user's phone.</p>
+<p>The second lesson was where each rule belongs. Validation in the app exists to give the user a clear message. Constraints in the database exist to guarantee the rule no matter which code writes the row. The tests showed how literally SQLite applies its own rules: a weight of NaN never reached the range trigger, because SQLite stores NaN as NULL and the NOT NULL constraint rejected it first. I would not have known that without a test that tried it.</p>
+<p>The main challenges came from tools rather than from SQL. Room checks every migrated table against the entity classes, and the version 1 tables differed in details such as a primary key column that allowed NULL, so every table had to be rebuilt rather than altered, and I used the exported schema to confirm the rebuilt tables matched exactly. SQLCipher's native library and the Android Keystore do not exist on the JVM, so the 163 JVM tests run the same entities, DAOs, migrations, and triggers on the platform SQLite, and three separate device tests cover the encryption itself. The first full build passed 162 of 163 tests. The failure was in my own test setup, which inserted users without the new required columns, so the schema rejecting it was the new rule working as designed, and lint also flagged an invisible byte-order-mark character in the CSV code, which I replaced with a named constant. On the emulator, the encryption tests passed on the first run, but the older login screen tests failed before their first line. The Espresso testing library called an Android method that Android 17 removed. Upgrading to version 3.6.1 was not enough, and version 3.7.0 fixed it. The lesson was that test tools are dependencies that age like the app does. Finally, the index measurement was smaller than I expected, about 30 percent at 20,000 rows. I report it as measured, alongside the query plan, because the change from a full scan to an index search is the evidence that matters and the gain grows with the data.</p>
+<p>Instructor feedback guided this enhancement. The Module One feedback identified Room migrations, indexing, encryption, reporting, secure key management, and transactional data handling as the strengths of the database plan, so I built all six and left out only the optional cloud backup. The Milestone Three feedback valued explicit trade-offs and measurement, so this narrative reports a measured cost or benefit for the index and for encryption. Version 4.0 was merged through a <a href="https://github.com/KyleDauk/weight-tracking-android-app/pull/1">pull request</a> that records each decision, the alternatives considered, and the evidence, with continuous integration as the gate.</p>
+<h3>References</h3>
+<p class="ref">Android Developers. (n.d.-a). <em>Migrate your Room database</em>. Google. <a href="https://developer.android.com/training/data-storage/room/migrating-db-versions">https://developer.android.com/training/data-storage/room/migrating-db-versions</a></p>
+<p class="ref">Android Developers. (n.d.-b). <em>Android Keystore system</em>. Google. <a href="https://developer.android.com/privacy-and-security/keystore">https://developer.android.com/privacy-and-security/keystore</a></p>
+<p class="ref">Android Developers. (n.d.-c). <em>android.database.sqlite</em>. Google. <a href="https://developer.android.com/reference/android/database/sqlite/package-summary">https://developer.android.com/reference/android/database/sqlite/package-summary</a></p>
+<p class="ref">SQLite. (n.d.-a). <em>EXPLAIN QUERY PLAN</em>. <a href="https://www.sqlite.org/eqp.html">https://www.sqlite.org/eqp.html</a></p>
+<p class="ref">SQLite. (n.d.-b). <em>SQLite SQL window function support</em>. <a href="https://www.sqlite.org/windowfunctions.html">https://www.sqlite.org/windowfunctions.html</a></p>
+<p class="ref">Zetetic. (n.d.). <em>SQLCipher for Android</em> [Computer software]. GitHub. <a href="https://github.com/sqlcipher/sqlcipher-android">https://github.com/sqlcipher/sqlcipher-android</a></p>
+    </div>
+
+    <p style="margin-top:28px"><a href="./">&larr; Back to the ePortfolio home page</a></p>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Kyle Dauk &middot; CS 499 Computer Science Capstone, Southern New Hampshire University</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan: From Findings to Design | Kyle Dauk ePortfolio</title>
+  <meta name="description" content="The schedule, diagrams, and pseudocode prepared before each enhancement of the Weight Tracking Android app, and what changed during implementation.">
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f4f8f7; --text: #1b1f23; --muted: #57606a;
+      --accent: #00796b; --accent-dark: #005a4f; --border: #d0d7de;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+           background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent-dark); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    .skip { position: absolute; left: -999px; top: 0; background: #fff; padding: 8px 12px; }
+    .skip:focus { left: 8px; }
+    header { background: var(--accent); color: #fff; }
+    nav { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center;
+          gap: 4px 20px; padding: 14px 20px; }
+    nav .brand { font-weight: 700; font-size: 1.1rem; margin-right: auto; color: #fff; text-decoration: none; }
+    nav a { color: #e6f4f1; text-decoration: none; font-size: .95rem; }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 48px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 8px; line-height: 1.2; }
+    .lead { font-size: 1.1rem; color: var(--muted); max-width: 760px; margin: 0 0 24px; }
+    h2 { font-size: 1.35rem; margin: 36px 0 12px; border-bottom: 2px solid var(--surface); padding-bottom: 6px; }
+    .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .meta { color: var(--muted); font-size: .92rem; margin: 10px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; background: #fff; }
+    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    ol.chapters { padding-left: 0; list-style: none; columns: 2 320px; column-gap: 28px; margin: 0; }
+    ol.chapters li { margin: 0 0 6px; break-inside: avoid; }
+    .ts { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent-dark); }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 18px; background: var(--surface); }
+    summary { cursor: pointer; font-weight: 600; }
+    details h3 { margin: 22px 0 4px; font-size: 1.1rem; }
+    details h4 { margin: 14px 0 4px; font-size: .98rem; color: var(--muted); }
+    details p { margin: 0 0 10px; max-width: 820px; }
+    footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+    footer div { max-width: 1040px; margin: 0 auto; padding: 18px 20px; }
+  
+    .lead a { color: var(--accent-dark); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+    .btn { display: inline-block; border: 1px solid var(--accent); color: var(--accent-dark); border-radius: 8px;
+           padding: 8px 14px; text-decoration: none; font-weight: 600; font-size: .95rem; }
+    .btn:hover { background: var(--surface); }
+    .narrative p { max-width: 820px; }
+    .narrative h3 { font-size: 1.15rem; margin: 28px 0 8px; }
+    .caption { margin-top: 24px; }
+    .table-wrap { overflow-x: auto; margin: 8px 0 20px; }
+    table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--surface); }
+    p.ref { padding-left: 2em; text-indent: -2em; font-size: .94rem; word-break: break-word; }
+    nav a[aria-current="page"] { color: #fff; text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 8px; list-style: none; }
+    .tags li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: .88rem; }
+    .card .go { margin-top: 10px; }
+    figure { margin: 16px 0 20px; } figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    figure.tall img { max-width: min(100%, 520px); } figcaption { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.5; }
+    ul.files { padding-left: 1.2em; } ul.files li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to main content</a>
+  <header>
+    <nav aria-label="Primary">
+      <a class="brand" href="./">Kyle Dauk</a>
+      <a href="./#self-assessment">Self-Assessment</a>
+      <a href="code-review.html">Code Review</a>
+      <a href="plan.html" aria-current="page">Plan</a>
+      <a href="enhancement-one.html">Enhancement One</a>
+      <a href="enhancement-two.html">Enhancement Two</a>
+      <a href="enhancement-three.html">Enhancement Three</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="https://github.com/KyleDauk/weight-tracking-android-app">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <h1>Plan: From Findings to Design</h1>
+    <p class="lead">The design work I completed in Module One, before any code changed: the schedule, the diagrams, and the pseudocode for each enhancement. Each section ends with what changed during implementation and why, because the difference between a plan and a result is where the engineering decisions are.</p>
+
+    <h2>Schedule</h2>
+    <p>The work was divided to fit a seven-module calendar, with the riskiest change (the architecture) first, because the other two enhancements depend on it.</p>
+    <div class="table-wrap"><table>
+<thead>
+<tr><th scope="col">Module</th><th scope="col">Planned deliverable</th><th scope="col">Result</th></tr>
+</thead>
+<tbody>
+<tr><td>One</td><td>Enhancement plan and GitHub Pages site</td><td>Delivered</td></tr><tr><td>Two</td><td>Code review video</td><td>Delivered</td></tr><tr><td>Three</td><td>Enhancement One: software design and engineering</td><td>Delivered</td></tr><tr><td>Four</td><td>Enhancement Two: algorithms and data structures</td><td>Delivered</td></tr><tr><td>Five</td><td>Enhancement Three: databases</td><td>Delivered November 25</td></tr><tr><td>Six</td><td>Apply feedback, draft self-assessment, polish ePortfolio</td><td>Delivered; Enhancement Two published December 1</td></tr><tr><td>Seven</td><td>Final ePortfolio</td><td>This site</td></tr>
+</tbody>
+</table></div>
+    <p>One optional item, cloud backup with Node, Express, and MongoDB, was cut on purpose. Sending health data to a server would have reversed the decision in Enhancement One to disable backups, and doing it safely needs its own project. The plan also called for GitHub issues as a decision log. In practice the decisions were recorded in the narratives, the README, and file headers, and Enhancement Three was merged through a <a href="https://github.com/KyleDauk/weight-tracking-android-app/pull/1">pull request</a> with a <a href="https://github.com/KyleDauk/weight-tracking-android-app/blob/main/CONTRIBUTING.md">review checklist</a>.</p>
+
+    <h2>Enhancement One: Software Design and Engineering</h2>
+    <figure><img src="images/figure-1-architecture.png" alt="Diagram comparing the original design, in which an Activity holds UI, validation, and logic and calls DatabaseHelper and SmsManager directly, with the enhanced design, in which an Activity uses a ViewModel that depends on InputValidator, Repository, AuthService, and GoalNotifier." loading="lazy"><figcaption><strong>Figure 1.</strong> Original Activity-centric design compared with the planned MVVM and repository architecture.</figcaption></figure>
+    <figure class="tall"><img src="images/figure-2-login-flow.png" alt="Flowchart of the planned login: validate input, look up the user, check the lockout, verify with PBKDF2 or upgrade a legacy SHA-256 hash, then start a session or record the failure." loading="lazy"><figcaption><strong>Figure 2.</strong> Planned login flow with validation, lockout, legacy-hash upgrade, and constant-time comparison.</figcaption></figure>
+    <h3>Pseudocode: AuthService</h3>
+    <pre tabindex="0"><code>FUNCTION register(username, password)
+    IF NOT InputValidator.isValidUsername(username) OR
+       NOT InputValidator.isStrongPassword(password) THEN RETURN error
+    IF repository.userExists(username) THEN RETURN &quot;username taken&quot;
+    salt &lt;- SecureRandom.nextBytes(16)
+    hash &lt;- PBKDF2WithHmacSHA256(password, salt, 600000, 256 bits)
+    repository.insertUser(username, hash, salt, hashVersion = 2)
+ 
+FUNCTION login(username, password)
+    IF NOT InputValidator.isValidUsername(username) THEN RETURN error
+    user &lt;- repository.findUser(username)          // background thread
+    IF user IS NULL THEN RETURN &quot;invalid credentials&quot; // generic message
+    IF user.lockedUntil &gt; now THEN RETURN &quot;locked&quot;, user.lockedUntil
+    IF user.hashVersion = 1 THEN
+        ok &lt;- constantTimeEquals(SHA256(password), user.hash)
+        IF ok THEN upgrade hash to PBKDF2 with a new salt, hashVersion &lt;- 2
+    ELSE
+        candidate &lt;- PBKDF2WithHmacSHA256(password, user.salt, 600000, 256)
+        ok &lt;- MessageDigest.isEqual(candidate, user.hash)
+    IF ok THEN
+        repository.resetFailures(user.id)
+        SessionManager.start(user.id)
+        RETURN success
+    repository.recordFailure(user.id, now)
+    IF failuresInLast15Minutes(user.id) &gt;= 5 THEN
+        repository.lockUntil(user.id, now + 15 minutes)
+    RETURN &quot;invalid credentials&quot;</code></pre>
+    <p><strong>What changed.</strong> One full hash is now performed for unknown usernames too, so response time does not reveal whether an account exists. The session is checked at every touch, not only when a screen opens, after a final review found that gap. Minimum Android rose from API 24 to 26 to use the platform's PBKDF2 instead of custom cryptography. See <a href="https://github.com/KyleDauk/weight-tracking-android-app/blob/v4.0/app/src/main/java/com/example/weighttracking/security/AuthService.java">AuthService.java</a> and <a href="enhancement-one.html">the narrative</a>.</p>
+
+    <h2>Enhancement Two: Algorithms and Data Structures</h2>
+    <figure><img src="images/figure-3-trend-analytics.png" alt="Two flowcharts for the trend analytics engine: a read path that runs a range query and then computes averages, regression, and a projection, and a write path that checks for duplicates and outliers before saving." loading="lazy"><figcaption><strong>Figure 3.</strong> Planned read-and-analyze pipeline and add-or-edit path.</figcaption></figure>
+    <h3>Pseudocode: TrendAnalyzer</h3>
+    <pre tabindex="0"><code>FUNCTION analyze(history: TreeMap&lt;LocalDate, Entry&gt;, start, end, goal)
+    window &lt;- history.subMap(start, end)            // O(log n + k)
+    deque &lt;- empty; runSum &lt;- 0
+    sx &lt;- sy &lt;- sxx &lt;- sxy &lt;- 0; k &lt;- 0; prev &lt;- NULL
+    FOR EACH (date, entry) IN window IN ASCENDING ORDER   // O(k)
+        entry.change &lt;- (prev = NULL) ? NULL : entry.weight - prev.weight
+        deque.addLast(entry); runSum &lt;- runSum + entry.weight
+        WHILE deque.first.date &lt; date - 6 days
+            runSum &lt;- runSum - deque.removeFirst().weight
+        entry.movingAvg &lt;- runSum / deque.size
+        x &lt;- daysBetween(start, date); y &lt;- entry.weight
+        sx += x; sy += y; sxx += x*x; sxy += x*y; k += 1
+        prev &lt;- entry
+    IF k &lt; 2 THEN RETURN results without projection
+    slope &lt;- (k*sxy - sx*sy) / (k*sxx - sx*sx)
+    intercept &lt;- (sy - slope*sx) / k
+    IF slope moves toward goal THEN
+        projectedDate &lt;- start + (goal - intercept) / slope days
+    RETURN window entries, slope, projectedDate</code></pre>
+    <p><strong>What changed.</strong> The tree key became (date, row id), because version 1.0 allowed two entries on one date and a date-only key would have lost one. The deque became two indexes after a benchmark showed its bookkeeping cost as much as it saved, which also cut extra space from O(w) to O(1). See <a href="https://github.com/KyleDauk/weight-tracking-android-app/blob/v4.0/app/src/main/java/com/example/weighttracking/domain/analytics/TrendAnalyzer.java">TrendAnalyzer.java</a> and <a href="enhancement-two.html">the narrative</a>.</p>
+
+    <h2>Enhancement Three: Databases</h2>
+    <figure class="tall"><img src="images/figure-4-database-migration.png" alt="Flowchart of the planned database startup: open the encrypted database, check the schema version, migrate in a transaction that converts dates and runs a foreign key check, roll back on any failure, then make reports, CSV transfer, and account deletion available." loading="lazy"><figcaption><strong>Figure 4.</strong> Planned encrypted startup and transactional migration.</figcaption></figure>
+    <h3>Pseudocode: migration</h3>
+    <pre tabindex="0"><code>FUNCTION migrate(db)                    // called by Room inside a transaction
+    CREATE v2 tables (users_new, weights_new, goals_new, ...)
+    FOR EACH row IN weights
+        iso &lt;- parse(row.entry_date, &quot;MMM d, yyyy&quot;) formatted as yyyy-MM-dd
+        IF parse fails THEN THROW MigrationException   // Room rolls back
+        INSERT INTO weights_new (..., entry_date = iso, ...)
+    COPY users with hash_version = 1, salt = NULL, failed_attempts = 0
+    CREATE INDEX idx_weights_user_date
+    IF PRAGMA foreign_key_check returns rows THEN THROW MigrationException
+    DROP old tables; RENAME *_new tables to final names</code></pre>
+    <p><strong>What changed.</strong> The plan stopped the upgrade on any unreadable date, which would have locked the user out. Rows that break a rule are now quarantined with a reason, and the upgrade continues. Triggers replaced CHECK constraints, because Room cannot declare them. The authentication columns arrived in Enhancement One, so this became a migration from version 2 to 3. See <a href="https://github.com/KyleDauk/weight-tracking-android-app/blob/v4.0/app/src/main/java/com/example/weighttracking/data/db/Migrations.java">Migrations.java</a> and <a href="enhancement-three.html">the narrative</a>.</p>
+
+    <p style="margin-top:28px"><a href="./">&larr; Back to the ePortfolio home page</a></p>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Kyle Dauk &middot; CS 499 Computer Science Capstone, Southern New Hampshire University</div>
+  </footer>
+</body>
+</html>

@@ -58,6 +58,14 @@
     th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
     th { background: var(--surface); }
     p.ref { padding-left: 2em; text-indent: -2em; font-size: .94rem; word-break: break-word; }
+    nav a[aria-current="page"] { color: #fff; text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 8px; list-style: none; }
+    .tags li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: .88rem; }
+    .card .go { margin-top: 10px; }
+    figure { margin: 16px 0 20px; } figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    figure.tall img { max-width: min(100%, 520px); } figcaption { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.5; }
+    ul.files { padding-left: 1.2em; } ul.files li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -67,8 +75,12 @@
       <a class="brand" href="./">Kyle Dauk</a>
       <a href="./#self-assessment">Self-Assessment</a>
       <a href="code-review.html">Code Review</a>
-      <a href="./#enhancements" aria-current="page">Enhancements</a>
-      <a href="https://github.com/KyleDauk">GitHub</a>
+      <a href="plan.html">Plan</a>
+      <a href="enhancement-one.html">Enhancement One</a>
+      <a href="enhancement-two.html" aria-current="page">Enhancement Two</a>
+      <a href="enhancement-three.html">Enhancement Three</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="https://github.com/KyleDauk/weight-tracking-android-app">GitHub</a>
     </nav>
   </header>
 
@@ -80,6 +92,8 @@
       <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v3.0">Browse the enhanced code (v3.0)</a>
       <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/compare/v2.0...v3.0">Compare with Enhancement One (v2.0 to v3.0)</a>
       <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v1.0">Original CS 360 code (v1.0)</a>
+      <a class="btn" href="downloads/Kyle_Dauk_CS499_Enhancement_Two_v3.0.zip">Download the enhanced code (.zip)</a>
+      <a class="btn" href="downloads/Kyle_Dauk_CS499_Milestone_Three_Narrative.docx">Download the narrative (.docx)</a>
     </div>
 
     <h2>At a glance</h2>

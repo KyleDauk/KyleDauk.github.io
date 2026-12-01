@@ -58,6 +58,14 @@
     th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
     th { background: var(--surface); }
     p.ref { padding-left: 2em; text-indent: -2em; font-size: .94rem; word-break: break-word; }
+    nav a[aria-current="page"] { color: #fff; text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 8px; list-style: none; }
+    .tags li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: .88rem; }
+    .card .go { margin-top: 10px; }
+    figure { margin: 16px 0 20px; } figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    figure.tall img { max-width: min(100%, 520px); } figcaption { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.5; }
+    ul.files { padding-left: 1.2em; } ul.files li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -67,8 +75,12 @@
       <a class="brand" href="./">Kyle Dauk</a>
       <a href="./#self-assessment">Self-Assessment</a>
       <a href="code-review.html">Code Review</a>
-      <a href="./#enhancements" aria-current="page">Enhancements</a>
-      <a href="https://github.com/KyleDauk">GitHub</a>
+      <a href="plan.html">Plan</a>
+      <a href="enhancement-one.html" aria-current="page">Enhancement One</a>
+      <a href="enhancement-two.html">Enhancement Two</a>
+      <a href="enhancement-three.html">Enhancement Three</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="https://github.com/KyleDauk/weight-tracking-android-app">GitHub</a>
     </nav>
   </header>
 
@@ -80,6 +92,8 @@
       <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v2.0">Browse the enhanced code (v2.0)</a>
       <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/compare/v1.0...v2.0">Compare with the original (v1.0 to v2.0)</a>
       <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v1.0">Original CS 360 code (v1.0)</a>
+      <a class="btn" href="downloads/Kyle_Dauk_CS499_Enhancement_One_v2.0.zip">Download the enhanced code (.zip)</a>
+      <a class="btn" href="downloads/Kyle_Dauk_CS499_Milestone_Two_Narrative.docx">Download the narrative (.docx)</a>
     </div>
 
     <h2>At a glance</h2>
@@ -138,6 +152,7 @@
 <p>The most important lesson was that architecture is what makes software testable. In version 1.0, the goal-reached rule lived inside an Activity method that also set text colors, so the only way to check it was to run the app and look. Once the rule moved into a plain GoalSummary class and the ViewModels depended on an interface, the same logic could be checked in milliseconds with no device. The 87 tests exist because the design allowed them, and they repeatedly caught regressions while the refactor was in progress.</p>
 <p>The security work showed how much depends on details that a demonstration never reveals. Hashing a password is easy. A secure login also requires a unique salt, a deliberately slow algorithm, a constant-time comparison, a lockout that cannot be used to test guesses while it is active, equal timing for unknown and known usernames, and an upgrade path for users whose old hashes are already in the database. The legacy upgrade was the most instructive constraint. The plaintext password exists only at the moment the user types it, so the moment of a successful login is the only point where a weak hash can safely be replaced.</p>
 <p>The work also involved several technical challenges. The first was that 600,000 PBKDF2 iterations take on the order of a second on a phone, which would freeze the login screen on the main thread. Moving the work to a background executor, and disabling the buttons while it runs, solved that and made the threading model concrete rather than theoretical. The second challenge was platform behavior that did not match its name. allowBackup="false" does not stop device-to-device transfer on Android 12 and later, so the data extraction rules had to exclude the database explicitly. In the same way, SQLite on API 26 cannot drop a column, so the phone number column is emptied now and will be removed when Room rebuilds the table. The third challenge was testing asynchronous code. Espresso waits for the main thread but not for my background executor, so the UI tests poll for their expected result. The first run also failed three of 86 tests because Robolectric's default screen was too small for Espresso to tap the login buttons and because one test opened the wrong menu. Both were test setup problems rather than application defects, and the second run passed all 86 tests. A final review before submission found one more gap. If the screen was left on past the 15-minute limit, the next tap refreshed the timer instead of ending the session, because the session was only checked when a screen opened or resumed. I changed SessionManager so an expired session can no longer be refreshed, made SecureActivity check the session at the start of every touch, and added a test for that case, which brought the suite to 87 tests. I also made the login screen recover from a database error instead of leaving its buttons disabled. The lesson was that a timeout is only as strong as the places where it is checked.</p>
+<p>Instructor feedback shaped this work in two ways. The Module One feedback supported the planned scope of MVVM, repository patterns, secure authentication, centralized validation, automated testing, and continuous integration, so I kept all of it rather than reducing the plan. The Milestone Two feedback requested no changes to the design, so the final polish updated the career goal in this narrative and left the code as graded.</p>
 <h3>References</h3>
 <p class="ref">Android Developers. (n.d.-a). <em>Guide to app architecture</em>. Google. <a href="https://developer.android.com/topic/architecture">https://developer.android.com/topic/architecture</a></p>
 <p class="ref">Android Developers. (n.d.-b). <em>Back up user data with Auto Backup</em>. Google. <a href="https://developer.android.com/identity/data/autobackup">https://developer.android.com/identity/data/autobackup</a></p>
