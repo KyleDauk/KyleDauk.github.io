@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enhancement Two: Algorithms and Data Structures | Kyle Dauk ePortfolio</title>
+  <meta name="description" content="Enhancement Two of the CS 360 Weight Tracking Android app: a red-black tree date index, range queries, a sliding-window average, regression goal projection, and outlier detection, with benchmarks.">
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f4f8f7; --text: #1b1f23; --muted: #57606a;
+      --accent: #00796b; --accent-dark: #005a4f; --border: #d0d7de;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+           background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent-dark); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    .skip { position: absolute; left: -999px; top: 0; background: #fff; padding: 8px 12px; }
+    .skip:focus { left: 8px; }
+    header { background: var(--accent); color: #fff; }
+    nav { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center;
+          gap: 4px 20px; padding: 14px 20px; }
+    nav .brand { font-weight: 700; font-size: 1.1rem; margin-right: auto; color: #fff; text-decoration: none; }
+    nav a { color: #e6f4f1; text-decoration: none; font-size: .95rem; }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 48px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 8px; line-height: 1.2; }
+    .lead { font-size: 1.1rem; color: var(--muted); max-width: 760px; margin: 0 0 24px; }
+    h2 { font-size: 1.35rem; margin: 36px 0 12px; border-bottom: 2px solid var(--surface); padding-bottom: 6px; }
+    .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .meta { color: var(--muted); font-size: .92rem; margin: 10px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; background: #fff; }
+    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    ol.chapters { padding-left: 0; list-style: none; columns: 2 320px; column-gap: 28px; margin: 0; }
+    ol.chapters li { margin: 0 0 6px; break-inside: avoid; }
+    .ts { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent-dark); }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 18px; background: var(--surface); }
+    summary { cursor: pointer; font-weight: 600; }
+    details h3 { margin: 22px 0 4px; font-size: 1.1rem; }
+    details h4 { margin: 14px 0 4px; font-size: .98rem; color: var(--muted); }
+    details p { margin: 0 0 10px; max-width: 820px; }
+    footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+    footer div { max-width: 1040px; margin: 0 auto; padding: 18px 20px; }
+  
+    .lead a { color: var(--accent-dark); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+    .btn { display: inline-block; border: 1px solid var(--accent); color: var(--accent-dark); border-radius: 8px;
+           padding: 8px 14px; text-decoration: none; font-weight: 600; font-size: .95rem; }
+    .btn:hover { background: var(--surface); }
+    .narrative p { max-width: 820px; }
+    .narrative h3 { font-size: 1.15rem; margin: 28px 0 8px; }
+    .caption { margin-top: 24px; }
+    .table-wrap { overflow-x: auto; margin: 8px 0 20px; }
+    table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--surface); }
+    p.ref { padding-left: 2em; text-indent: -2em; font-size: .94rem; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to main content</a>
+  <header>
+    <nav aria-label="Primary">
+      <a class="brand" href="./">Kyle Dauk</a>
+      <a href="./#self-assessment">Self-Assessment</a>
+      <a href="code-review.html">Code Review</a>
+      <a href="./#enhancements" aria-current="page">Enhancements</a>
+      <a href="https://github.com/KyleDauk">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <h1>Enhancement Two: Algorithms and Data Structures</h1>
+    <p class="lead">Version 3.0 of the Weight Tracking Android app I built in CS 360: Mobile Architecture and Programming. It adds a trend analytics engine that answers two questions: what is my real weight once daily noise is smoothed out, and when will I reach my goal? Each data structure was chosen against documented alternatives and measured, and 121 automated tests run on every push.</p>
+
+    <div class="links">
+      <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v3.0">Browse the enhanced code (v3.0)</a>
+      <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/compare/v2.0...v3.0">Compare with Enhancement One (v2.0 to v3.0)</a>
+      <a class="btn" href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v1.0">Original CS 360 code (v1.0)</a>
+    </div>
+
+    <h2>At a glance</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Data structures</h3>
+        <p>A red-black tree keeps entries in date order with O(log n) updates and O(log n + k) range queries; a hash index finds a row to edit in O(1) average time.</p>
+      </article>
+      <article class="card">
+        <h3>Algorithms</h3>
+        <p>An O(n) sliding-window average, one-pass least-squares regression for the goal date, and Welford's online variance to catch likely typos.</p>
+      </article>
+      <article class="card">
+        <h3>Evidence</h3>
+        <p>A benchmark harness at 1,000 to 100,000 entries that checks each complexity claim, 121 passing tests, and Android Lint with zero errors.</p>
+      </article>
+    </div>
+
+    <h2 id="narrative">Narrative</h2>
+    <div class="narrative">
+<h3>Artifact Description</h3>
+<p>The artifact is Weight Tracking, the Android application written in Java that I built as the final project for CS 360: Mobile Architecture and Programming during the 2026 C-4 term (June to August 2026). Users log their body weight by date, set a goal weight, and record body measurements. In Module Three, Enhancement One rebuilt the app on a Model-View-ViewModel (MVVM) architecture with a repository layer and hardened its security. Enhancement Two, described here, builds a trend analytics engine on top of that architecture. It answers the two questions a person tracking weight asks most often: what is my real weight once day-to-day noise is smoothed out, and when will I reach my goal at my current pace?</p>
+<p>The enhancement adds four classes in a new domain.analytics package (about 700 lines of documented Java), updates the repository, the main screen, and the add-weight screen, and adds five test classes. Across 30 files, the change adds about 2,470 lines and removes about 200. The project now has 121 automated tests, all passing, and Android Lint reports zero errors. The <a href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v1.0">v1.0 tag</a> of the repository holds the untouched CS 360 project, and the <a href="https://github.com/KyleDauk/weight-tracking-android-app/tree/v3.0">v3.0 tag</a> holds this enhancement.</p>
+<h3>Justification for Inclusion</h3>
+<p>I selected this artifact for the algorithms and data structures category because its data handling had real algorithmic flaws that my Milestone One code review identified, and fixing them required choosing data structures deliberately rather than adding a feature. Version 2.0 read weights with ORDER BY _id, which is insertion order. A user who logged yesterday's weight this morning saw it as the newest row, the Change column compared the wrong neighbors, and the goal card treated the back-dated value as the latest weight. Dates were stored as display text such as "Jul 27, 2026," which sorts alphabetically ("Aug" comes before "Jul") and cannot be range-queried. Each return to the main screen re-read the whole table and redrew every row. The app also offered no trend analysis, even though trends are the main reason people track weight.</p>
+<p><strong><em>Components That Showcase Algorithms and Data Structures</em></strong></p>
+<p><strong>A self-balancing binary search tree as a date index.</strong> WeightHistory stores entries in a Java TreeMap, which is implemented as a red-black tree. Because the tree rebalances itself, its height stays at most about 2 log₂ n, so insert, delete, and lookup are O(log n) in the worst case, whatever order the dates arrive in. The class documentation compares the alternatives. A sorted ArrayList needs O(n) to insert because elements shift. Re-sorting on every read costs O(n log n). A HashMap gives O(1) lookups but no ordering, and a linked list needs O(n) to find a position. The tree is the only option that keeps both ordered traversal and fast updates. A second index, a HashMap from row id to tree key, finds the node to edit or delete in O(1) average time, so an edit stays O(log n) overall.</p>
+<p><strong>Range queries.</strong> The new 7-, 30-, and 90-day views use subMap, which finds both ends of the range in O(log n) and then visits only the k entries inside it, for O(log n + k) in total instead of an O(n) scan. The latest weight comes from lastEntry() in O(log n), and a second entry on the same date is detected with ceilingEntry() in O(log n) before it is saved.</p>
+<p><strong>A sliding-window moving average.</strong> TrendAnalyzer.movingAverage computes a 7-day average for every reading with two indexes and a running sum. The right index adds each new reading; the left index removes readings that have fallen out of the window. Each index only moves forward, so the whole series costs O(n) time, amortized O(1) per reading, with O(1) extra memory. Recomputing every window from scratch costs O(n × w), where w is the window size. The window is measured in calendar days rather than entry counts, so a week with only three weigh-ins averages those three.</p>
+<p><strong>One-pass least-squares regression.</strong> The projected goal date comes from a regression line fitted to the last 30 days of data. The method keeps only four running sums (x, y, x², and xy), so it runs in O(k) time and O(1) extra space without copying data into arrays. Solving goal = intercept + slope × x for x gives the number of days until the goal. To keep the arithmetic numerically stable, x is measured in days from the start of the window (0 to 29) rather than from 1970 (about 20,000). With large x values, the terms k·Σx² and (Σx)² are both near 10¹⁰, and subtracting them loses significant digits to cancellation. The analyzer reports a status for every case: on track with a date, flat, moving away from the goal, more than two years away, goal reached, no goal set, or not enough data.</p>
+<p><strong>Online outlier detection.</strong> OutlierDetector uses Welford's algorithm to compute the mean and variance of the last 30 readings in a single pass with O(1) work per value. Welford's method avoids the catastrophic cancellation of the textbook formula (sum of squares minus n times the mean squared), which matters for values near 200. A new value more than three standard deviations from the recent mean asks the user to confirm it before saving. For a normal distribution, that rule flags about 0.3% of genuine readings. The standard deviation has a floor of 1 pound, so a user whose recent weights were all identical is not warned about every small change. With fewer than seven readings, the rule falls back to a limit of 5 pounds per day elapsed.</p>
+<p><strong>Incremental updates.</strong> The repository now keeps the WeightHistory in memory. The first request after login reads the table once and builds the tree in O(n log n). Every later screen refresh is answered from the tree without a database query, and every add, edit, or delete is written to SQLite first and then applied to the tree in O(log n). On screen, the list adapter became a ListAdapter with DiffUtil, which compares the old and new lists using Myers' difference algorithm, O(N + D²) for N rows and D differences, and redraws only the rows that changed. Version 2.0 called notifyDataSetChanged(), which redrew every row.</p>
+<p class="caption"><strong>Table 1.</strong> <em>Time complexity before and after the enhancement (n = entries, k = entries in range, w = window size)</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th scope="col">Operation</th><th scope="col">Version 2.0</th><th scope="col">Version 3.0 (Enhancement Two)</th></tr>
+</thead>
+<tbody>
+<tr><td>Keep entries in date order</td><td>Insertion order (wrong after back-dating)</td><td>Red-black tree: O(log n) insert, delete, move</td></tr>
+<tr><td>Find a row to edit or delete</td><td>Not indexed</td><td>Hash index O(1), then O(log n) tree update</td></tr>
+<tr><td>Latest weight by date</td><td>SQL by insertion order</td><td>lastEntry(): O(log n)</td></tr>
+<tr><td>Reject a second entry on the same date</td><td>Not supported</td><td>ceilingEntry(): O(log n)</td></tr>
+<tr><td>7-, 30-, and 90-day views</td><td>Not supported</td><td>subMap(): O(log n + k)</td></tr>
+<tr><td>7-day moving average</td><td>Not supported (naive O(n × w))</td><td>Two-pointer window: O(n) time, O(1) space</td></tr>
+<tr><td>Projected goal date</td><td>Not supported</td><td>One-pass regression: O(k) time, O(1) space</td></tr>
+<tr><td>Catch a likely typo</td><td>Not supported</td><td>Welford mean and variance: O(1) per value</td></tr>
+<tr><td>Return to the main screen</td><td>Re-read table and redraw all rows: O(n)</td><td>Served from the tree; DiffUtil redraws changed rows</td></tr>
+</tbody>
+</table></div>
+<p>Big-O notation predicts how cost grows, but it does not include constant factors, so I measured both versions. A JUnit benchmark harness times each enhanced operation against the approach it replaces on synthetic histories of 1,000, 10,000, and 100,000 entries. Each operation is warmed up before timing, the median of repeated runs is reported, and the harness asserts that the fast and slow versions produce identical results. Table 2 shows the 100,000-entry results.</p>
+<p class="caption"><strong>Table 2.</strong> <em>Benchmark results: median of repeated runs after warm-up</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th scope="col">Operation (100,000 entries)</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Speed-up</th></tr>
+</thead>
+<tbody>
+<tr><td>Insert a back-dated entry and keep order</td><td>1.8 ms</td><td>1.7 µs</td><td>about 1,000×</td></tr>
+<tr><td>Entries in the last 30 days</td><td>687 µs</td><td>8.2 µs</td><td>about 84×</td></tr>
+<tr><td>Moving average, 7-day window</td><td>1.9 ms</td><td>1.6 ms</td><td>about 1×</td></tr>
+<tr><td>Moving average, 30-day window</td><td>6.2 ms</td><td>2.2 ms</td><td>about 3×</td></tr>
+<tr><td>Moving average, 365-day window</td><td>52.1 ms</td><td>2.4 ms</td><td>about 22×</td></tr>
+</tbody>
+</table></div>
+<p><strong>Reproducibility.</strong> Table 2 is from the run submitted with the milestone. The benchmark was rerun before this page was published (December 1, 2026). The pattern held but the absolute times changed: at 100,000 entries, the back-dated insert took 329.7 µs before and 0.7 µs after (about 494×, against the 1,000× in Table 2), the 30-day range was about 86× faster, and the moving average was 1.3×, 3.3×, and 29× faster for the 7-, 30-, and 365-day windows. The insert ratio is the least stable figure because its enhanced time is near one microsecond and its baseline also varied between runs, so it is best read as two to three orders of magnitude.</p>
+<h3>Course Outcomes</h3>
+<p>In Module One, I planned for this enhancement to demonstrate Outcome 3, designing and evaluating computing solutions with algorithmic principles while managing trade-offs, as its primary outcome. That outcome was met. Each data structure was chosen against documented alternatives, every operation is annotated with its time and space complexity in the file headers and comments, and the predictions were then evaluated with measurements rather than assumed. The benchmark confirmed the predicted gains for the tree and the range queries. It also showed that the sliding window's cost stays near 2 milliseconds for every window size, while the from-scratch method grows from 1.9 to 52.1 milliseconds as the window grows, which is the O(n) versus O(n × w) difference measured directly.</p>
+<p>The enhancement also supports three other outcomes. For Outcome 4, it uses well-founded tools to deliver a feature users value, a projected goal date: Java's TreeMap, Android's ListAdapter and DiffUtil, and a JUnit benchmark harness. For Outcome 2, the complexity table, the benchmark table, and the README communicate the results to technical and non-technical readers. For Outcome 5, the duplicate-date and typo checks protect the integrity of stored data against accidental or deliberately bad input that would otherwise distort every average and projection, and the cached weight history is cleared at logout and session timeout so no health data stays in memory for the next user.</p>
+<p>I have five updates to my plan. First, the tree is keyed by date and row id together rather than by date alone. Version 1.0 allowed two entries on the same date, and a date-only key would have silently discarded one of them from existing databases; new entries are still limited to one per date. Second, the moving average uses two indexes instead of the deque in my plan. Because the input is already a list in date order, the window is exactly the slice between the two indexes, which keeps O(n) time and reduces extra space from O(w) to O(1). Third, dates are parsed into LocalDate keys in memory rather than migrated to ISO-8601 in the database, so that schema change moves to Enhancement Three with the rest of the database work. Fourth, I added the write-through cache in the repository, which the plan did not list but which the plan's "refresh after one edit" goal required. Fifth, the outlier rule compares against the last 30 readings and uses a 1-pound floor on the standard deviation, which the plan did not specify.</p>
+<h3>Reflection on the Enhancement Process</h3>
+<p>The most valuable lesson was the difference between asymptotic analysis and measured performance. Big-O analysis predicted that the sliding window would beat recomputation, and it does as the window grows. For a 7-day window, however, the two methods ran in about the same time, because recomputation only touches seven values and the sliding window's extra bookkeeping costs about as much as it saves. That result led directly to the switch from a deque to two indexes, which removed most of the bookkeeping. The benchmark also showed that re-sorting a list after one insertion was faster than the O(n log n) worst case predicts. Java's TimSort detects data that is already sorted and handles it in about O(n), which is still linear, against the tree's O(log n). Reporting these nuances honestly is a stronger demonstration of algorithmic evaluation than a table in which every number improves.</p>
+<p>The work also showed how much numerical detail sits behind a simple formula. The regression line and the variance both look like a few lines of arithmetic, yet each has a version that loses precision on realistic data. Measuring x from the start of the window and using Welford's algorithm were small choices, but they decide whether the results can be trusted. Writing unit tests against values calculated by hand, such as a slope of 1.4 and an intercept of 199.9, or a perfect half-pound-per-day loss that must project the goal on exactly day 20, made those choices verifiable.</p>
+<p>The main challenges were about correctness more than speed. Existing databases could contain two entries on the same date, which the original plan's date-only key would have lost, so the key had to change. Keeping the in-memory tree consistent with SQLite required a strict rule: write to the database first, update the tree only after the write succeeds, and touch the tree only from the single background thread. DiffUtil introduced a subtle defect risk, because it can move a row on screen without re-binding it, so the delete and edit listeners now look up the row's current position at the moment of the tap. Switching quickly between date ranges could also let an older, slower result overwrite a newer one, which a request counter in the ViewModel now prevents. Finally, the benchmark timings varied between runs at small sizes, so I report medians after warm-up and assert only correctness, never speed, so that the continuous integration build cannot fail at random. My instructor's Milestone Two feedback confirmed the repository-based design, and this enhancement builds directly on it: the analytics engine plugs into the repository without any change to the Activities beyond displaying the new results.</p>
+<h3>References</h3>
+<p class="ref">Android Developers. (n.d.). <em>ListAdapter</em>. Google. <a href="https://developer.android.com/reference/androidx/recyclerview/widget/ListAdapter">https://developer.android.com/reference/androidx/recyclerview/widget/ListAdapter</a></p>
+<p class="ref">Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2022). <em>Introduction to algorithms</em> (4th ed.). MIT Press.</p>
+<p class="ref">Myers, E. W. (1986). An O(ND) difference algorithm and its variations. <em>Algorithmica, 1</em>(1–4), 251–266. <a href="https://doi.org/10.1007/BF01840446">https://doi.org/10.1007/BF01840446</a></p>
+<p class="ref">Oracle. (n.d.). <em>TreeMap (Java SE 17 &amp; JDK 17)</em>. <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeMap.html">https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeMap.html</a></p>
+<p class="ref">Welford, B. P. (1962). Note on a method for calculating corrected sums of squares and products. <em>Technometrics, 4</em>(3), 419–420. <a href="https://doi.org/10.1080/00401706.1962.10490022">https://doi.org/10.1080/00401706.1962.10490022</a></p>
+
+    </div>
+
+    <p style="margin-top:28px"><a href="./">&larr; Back to the ePortfolio home page</a></p>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Kyle Dauk &middot; CS 499 Computer Science Capstone, Southern New Hampshire University</div>
+  </footer>
+</body>
+</html>
